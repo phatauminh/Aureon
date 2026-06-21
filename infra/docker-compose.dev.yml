@@ -1,0 +1,11 @@
+# Local development override: exposes Postgres and Redis ports to the host
+# so the backend can run outside Docker (e.g. from the IDE) against these services.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up postgres redis
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
