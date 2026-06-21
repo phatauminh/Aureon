@@ -224,6 +224,13 @@
                 <configuration>
                     <!-- Allow dynamic agent loading for Mockito on JDK 25 -->
                     <argLine>-XX:+EnableDynamicAgentLoading</argLine>
+                    <environmentVariables>
+                        <!-- Disable Ryuk resource reaper: Colima on macOS does not support
+                             mounting the Docker socket as a volume (docker.sock). Containers
+                             started with @Testcontainers/@Container are managed by JUnit
+                             lifecycle and cleaned up automatically without Ryuk. -->
+                        <TESTCONTAINERS_RYUK_DISABLED>true</TESTCONTAINERS_RYUK_DISABLED>
+                    </environmentVariables>
                     <systemPropertyVariables>
                         <!-- Pin docker-java's API version so Testcontainers can talk to
                              modern Docker Engines (>=29) that reject API < 1.40 -->

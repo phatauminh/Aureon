@@ -1,0 +1,3 @@
+com/aureon/integration/PriceFeedIntegrationTest.class
+com/aureon/application/price/GetLivePriceServiceTest.class
+com/aureon/presentation/rest/PricesContractTest.class
