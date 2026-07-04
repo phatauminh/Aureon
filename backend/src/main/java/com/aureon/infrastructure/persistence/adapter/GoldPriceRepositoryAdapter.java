@@ -1,15 +1,16 @@
 package com.aureon.infrastructure.persistence.adapter;
 
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Repository;
+
 import com.aureon.domain.model.GoldPrice;
 import com.aureon.domain.port.out.GoldPriceRepository;
 import com.aureon.infrastructure.persistence.entity.GoldPriceEntity;
 import com.aureon.infrastructure.persistence.mapper.GoldPriceMapper;
 import com.aureon.infrastructure.persistence.repository.GoldPriceJpaRepository;
-import org.springframework.stereotype.Repository;
-
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 
 @Repository
 public class GoldPriceRepositoryAdapter implements GoldPriceRepository {
@@ -39,6 +40,11 @@ public class GoldPriceRepositoryAdapter implements GoldPriceRepository {
                 .stream()
                 .map(mapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public Optional<GoldPrice> findEarliestBySymbol(String symbol) {
+        return jpa.findFirstBySymbolOrderByRecordedAtAsc(symbol).map(mapper::toDomain);
     }
 
     @Override

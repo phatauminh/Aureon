@@ -1,16 +1,18 @@
-# ── Java / Gradle ─────────────────────────────────────────────
-backend/.gradle/
-backend/build/
+# ── Java / Maven ──────────────────────────────────────────────
+backend/target/
+**/target/
 **/*.class
 **/*.jar
-!gradle-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.jar
 backend/bin/
 
 # ── Node / React ──────────────────────────────────────────────
 frontend/node_modules/
+**/node_modules/
 frontend/dist/
 frontend/build/
 frontend/coverage/
+*.tsbuildinfo
 *.log
 
 # ── Environment / secrets ─────────────────────────────────────
@@ -18,6 +20,10 @@ infra/.env
 .env
 .env.*
 !infra/.env.example
+!frontend/.env.example
+
+# ── Modernization / upgrade artifacts ─────────────────────────
+**/.github/modernize/
 
 # ── IDE / OS ──────────────────────────────────────────────────
 .idea/

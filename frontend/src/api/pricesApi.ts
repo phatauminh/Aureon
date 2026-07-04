@@ -1,11 +1,21 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import type { GoldPrice } from "../types/price";
+import type { ChartRange, GoldPrice, OhlcvResponse } from "../types/price";
 
 const api = axios.create({ baseURL: "/api/v1" });
 
 export async function fetchLivePrice(symbol: string): Promise<GoldPrice> {
   const { data } = await api.get<GoldPrice>("/prices/live", { params: { symbol } });
+  return data;
+}
+
+export async function fetchPriceHistory(
+  symbol: string,
+  range: ChartRange,
+): Promise<OhlcvResponse> {
+  const { data } = await api.get<OhlcvResponse>("/charts/history", {
+    params: { symbol, range },
+  });
   return data;
 }
 
